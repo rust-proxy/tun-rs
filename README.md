@@ -390,6 +390,12 @@ fn main() -> std::io::Result<()> {
 2. Place `wintun.dll` in the same directory as your executable
 3. Run your application as Administrator
 
+On `x86_64-pc-windows-msvc`, enable `wintun-embed` to ship a single executable.
+This compiles the Wintun userspace backend into tun-rs and embeds the signed
+amd64 driver package. On first use, Windows installs the driver through SetupAPI.
+An explicit `DeviceBuilder::wintun_file` path still selects the external DLL.
+[Backend and driver provenance](src/platform/windows/tun/embedded/README.md)
+
 **TAP Mode:**
 1. Install [tap-windows](https://build.openvpn.net/downloads/releases/) matching your architecture
 2. Run your application as Administrator

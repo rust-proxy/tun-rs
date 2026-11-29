@@ -97,6 +97,13 @@ async-ctrlc = "1.2.0"
 rand = "0.10"
 
 [features]
+wintun-embed = [
+    "windows-sys/Win32_Devices_DeviceQuery",
+    "windows-sys/Win32_Devices_Enumeration_Pnp",
+    "windows-sys/Win32_Security_Authorization",
+    "windows-sys/Win32_System_Memory",
+    "windows-sys/Win32_System_Environment",
+]
 default = ["address-management"]
 address-management = ["dep:netconfig-rs", "dep:ipnet", "dep:getifaddrs"]
 async = ["async_tokio"]
